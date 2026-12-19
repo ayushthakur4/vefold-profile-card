@@ -37,6 +37,7 @@ export function createApp() {
 
   const exactOrigins = new Set([
     ...configuredOrigins,
+    'https://vefold-profile-card.vercel.app',
     'http://127.0.0.1:5173',
     'http://localhost:5173',
     `http://localhost:${env.port}`,
