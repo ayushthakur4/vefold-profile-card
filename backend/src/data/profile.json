@@ -1,0 +1,34 @@
+{
+  "name": "Ayush Thakur",
+  "initials": "AT",
+  "avatar": "/avatar.jpg",
+  "role": "Backend, GenAI & Frontend Engineer",
+  "status": "Open to Opportunities",
+  "bio": "Intern at Hillix building scalable backend systems, Generative AI workflows, and fluid React frontends.",
+  "experience": [
+    {
+      "company": "Hillix",
+      "role": "Intern"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Backend Engineering",
+      "level": "Node.js · Express · APIs"
+    },
+    {
+      "name": "Generative AI",
+      "level": "LLMs · RAG · AI Agents"
+    },
+    {
+      "name": "Frontend Development",
+      "level": "React.js · WebGL · UI"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/ayushthakur4",
+    "linkedin": "https://www.linkedin.com/in/thakurayush4/",
+    "email": "thakurayush9550@gmail.com",
+    "phone": "+91 78075 75400"
+  }
+}
