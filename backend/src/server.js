@@ -3,7 +3,7 @@ import { createApp } from './app.js';
 
 const app = createApp();
 const server = app.listen(env.port, env.host, () => {
-  console.log(`Server running at http://localhost:${env.port} (${env.nodeEnv})`);
+  console.log(`Server listening on http://${env.host}:${env.port} (${env.nodeEnv})`);
 });
 
 function shutdown(signal) {

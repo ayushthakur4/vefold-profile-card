@@ -30,12 +30,15 @@ function loadEnvFile(filePath) {
   }
 }
 
-loadEnvFile(path.join(BACKEND_ROOT, '.env'));
+const isRender = process.env.RENDER === 'true' || Boolean(process.env.RENDER_EXTERNAL_URL);
+if (!isRender) {
+  loadEnvFile(path.join(BACKEND_ROOT, '.env'));
+}
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'production',
   port: Number(process.env.PORT) || 3000,
-  host: process.env.HOST || (process.env.PORT ? '0.0.0.0' : '127.0.0.1'),
+  host: isRender ? '0.0.0.0' : process.env.HOST || '0.0.0.0',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   backendRoot: BACKEND_ROOT,
   projectRoot: PROJECT_ROOT,
