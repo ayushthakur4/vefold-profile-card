@@ -21,6 +21,7 @@ const MEDIA_FILES = new Map([
 export function createApp() {
   const app = express();
 
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(
     helmet({
@@ -29,12 +30,16 @@ export function createApp() {
     })
   );
 
+  const allowedOrigins = [
+    env.corsOrigin,
+    'http://127.0.0.1:5173',
+    `http://localhost:${env.port}`,
+    process.env.RENDER_EXTERNAL_URL,
+  ].filter(Boolean);
+
   app.use(
     cors({
-      origin:
-        env.nodeEnv === 'development'
-          ? true
-          : [env.corsOrigin, 'http://127.0.0.1:5173', `http://localhost:${env.port}`],
+      origin: env.nodeEnv === 'development' ? true : allowedOrigins,
       methods: ['GET', 'HEAD', 'POST', 'OPTIONS'],
     })
   );

@@ -113,11 +113,13 @@ npm test
 
 Because this app serves a **Node.js Express backend**, **React SPA**, and **25 MB MP4 with HTTP `Range` streaming**, the cleanest deployment is a **single-service Node host**:
 
-1. **Render (Web Service) or Railway (Recommended)**
-   - Connect your GitHub repository.
-   - **Build Command**: `npm run install:all && npm run build`
-   - **Start Command**: `npm start`
-   - **Environment Variables**: `NODE_ENV=production`, `HOST=0.0.0.0` (`PORT` is injected automatically by Render/Railway).
+1. **Render Blueprint (Recommended — 1-Click via `render.yaml`)**
+   - Push this repo to GitHub.
+   - In Render Dashboard, click **New + → Blueprint** and select your repo (`render.yaml` automatically configures the build command, start command, Node 22, `/api/health` check, and `HOST=0.0.0.0`).
+   - Or manually create a **Web Service** with:
+     - **Build Command**: `npm run install:all && npm run build`
+     - **Start Command**: `npm start`
+     - **Environment Variables**: `NODE_ENV=production`, `HOST=0.0.0.0`, `NODE_VERSION=22` (`PORT` is injected automatically).
    - Serves the React app, `/api/*` endpoints, and video/images from one HTTPS URL with zero CORS issues.
 
 2. **Performance Tip for Production**

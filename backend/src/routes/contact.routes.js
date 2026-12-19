@@ -54,6 +54,7 @@ router.post('/', contactLimiter, async (req, res, next) => {
     };
 
     existing.push(entry);
+    await fs.mkdir(env.dataDir, { recursive: true });
     await fs.writeFile(MESSAGES_PATH, JSON.stringify(existing.slice(-200), null, 2), 'utf8');
 
     res.status(201).json({
