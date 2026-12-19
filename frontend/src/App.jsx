@@ -5,6 +5,7 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { ContactModal } from './components/ContactModal';
 import { useTheme } from './hooks/useTheme';
 import { useFlightScroll } from './hooks/useFlightScroll';
+import { apiUrl } from './config/api';
 
 const DEFAULT_PROFILE = {
   name: 'Ayush Thakur',
@@ -43,8 +44,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-    fetch(`${apiBase}/api/profile`)
+    fetch(apiUrl('/api/profile'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && data?.name) {

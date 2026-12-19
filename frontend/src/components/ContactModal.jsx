@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { apiUrl } from '../config/api';
 
 export function ContactModal({ open, onClose, recipientName }) {
   const [name, setName] = useState('');
@@ -13,8 +14,7 @@ export function ContactModal({ open, onClose, recipientName }) {
     setStatus({ state: 'sending', text: '' });
 
     try {
-      const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-      const res = await fetch(`${apiBase}/api/contact`, {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message }),

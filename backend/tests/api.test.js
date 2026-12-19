@@ -86,9 +86,13 @@ test('Backend API and media suite', async (t) => {
   });
 
   await t.test('Media routes serve actual JPEG and MP4 with Range support', async () => {
-    const imgRes = await request(server, 'GET', '/Image%201.jpg');
+    const imgRes = await request(server, 'GET', '/Image%201.jpg', null, {
+      Origin: 'https://vefold-profile-card.vercel.app',
+    });
     assert.equal(imgRes.status, 200);
     assert.match(imgRes.headers['content-type'], /image\/jpeg/);
+    assert.equal(imgRes.headers['access-control-allow-origin'], 'https://vefold-profile-card.vercel.app');
+    assert.equal(imgRes.headers['cross-origin-resource-policy'], 'cross-origin');
     assert.ok(imgRes.size > 1_000_000);
 
     const vidRes = await request(server, 'GET', '/Plane%20window.mp4', null, {

@@ -1,4 +1,5 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
+import { apiUrl } from '../config/api';
 
 function FlipIcon() {
   return (
@@ -253,7 +254,7 @@ export const ProfileCard = forwardRef(function ProfileCard(
           <div className="back-actions">
             <a
               className="ios-secondary-btn"
-              href={`${(import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')}/api/profile/vcard`}
+              href={apiUrl('/api/profile/vcard')}
               download
             >
               Save vCard

@@ -26,21 +26,39 @@ export function createApp() {
   app.use(
     helmet({
       contentSecurityPolicy: false,
-      crossOriginResourcePolicy: { policy: 'same-site' },
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
     })
   );
 
-  const allowedOrigins = [
-    env.corsOrigin,
+  const configuredOrigins = String(env.corsOrigin || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const exactOrigins = new Set([
+    ...configuredOrigins,
     'http://127.0.0.1:5173',
+    'http://localhost:5173',
     `http://localhost:${env.port}`,
     process.env.RENDER_EXTERNAL_URL,
-  ].filter(Boolean);
+  ].filter(Boolean));
 
   app.use(
     cors({
-      origin: env.nodeEnv === 'development' ? true : allowedOrigins,
+      origin(origin, callback) {
+        if (
+          !origin ||
+          env.nodeEnv === 'development' ||
+          exactOrigins.has(origin) ||
+          /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)
+        ) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       methods: ['GET', 'HEAD', 'POST', 'OPTIONS'],
+      exposedHeaders: ['Content-Range', 'Content-Length', 'Accept-Ranges'],
     })
   );
 

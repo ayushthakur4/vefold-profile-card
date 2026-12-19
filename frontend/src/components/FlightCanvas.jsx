@@ -1,9 +1,10 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { apiUrl } from '../config/api';
 
 const ASSETS = {
-  img1: '/Image%201.jpg',
-  img2: '/Image%202.jpg',
-  img3: '/Image%203.jpg',
+  img1: apiUrl('/Image%201.jpg'),
+  img2: apiUrl('/Image%202.jpg'),
+  img3: apiUrl('/Image%203.jpg'),
 };
 
 const VIDEO_ARRAY_LAYERS = 24;
@@ -285,6 +286,7 @@ const FRAG_SRC = `#version 300 es
 function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
+    img.crossOrigin = 'anonymous';
     img.decoding = 'async';
     img.onload = () => resolve(img);
     img.onerror = () => reject(new Error(`Failed to load ${src}`));
@@ -629,7 +631,7 @@ export const FlightCanvas = forwardRef(function FlightCanvas({ theme, onReady },
       <canvas ref={canvasRef} className="flight-canvas" />
       <video
         ref={nightVideoRef}
-        src="/Plane%20window.mp4"
+        src={apiUrl('/Plane%20window.mp4')}
         muted
         playsInline
         preload="auto"
@@ -638,7 +640,7 @@ export const FlightCanvas = forwardRef(function FlightCanvas({ theme, onReady },
       />
       <video
         ref={dayVideoRef}
-        src="/plane%20window%20day.mp4"
+        src={apiUrl('/plane%20window%20day.mp4')}
         muted
         playsInline
         preload="auto"
